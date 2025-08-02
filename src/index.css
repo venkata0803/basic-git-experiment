@@ -92,7 +92,6 @@ All colors MUST be HSL.
     --sidebar-ring: 180 100% 50%;
   }
 }
-}
 
 @layer base {
   * {
