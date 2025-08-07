@@ -11,7 +11,7 @@ const HeroSection = () => {
   });
 
   const [currentRole, setCurrentRole] = useState(0);
-  const roles = ['Full-Stack Developer', 'Software Engineer', 'Problem Solver', 'ML Enthusiast'];
+  const roles = ['Machine Learning Engineer', 'Research Assistant', 'Software Developer', 'Data Scientist'];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -20,167 +20,97 @@ const HeroSection = () => {
     return () => clearInterval(interval);
   }, []);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-      },
-    },
-  };
-
   return (
-    <section className="min-h-screen flex items-center justify-center relative animated-bg overflow-hidden" id="home">
-      {/* Floating particles background */}
-      <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 bg-primary/30 rounded-full"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -20, 0],
-              opacity: [0.3, 0.8, 0.3],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Infinity,
-              delay: Math.random() * 2,
-            }}
-          />
-        ))}
-      </div>
-
+    <section className="min-h-screen flex items-center justify-center" id="home">
       <motion.div
         ref={ref}
-        className="container mx-auto px-6 text-center z-10"
-        variants={containerVariants}
-        initial="hidden"
-        animate={inView ? 'visible' : 'hidden'}
+        className="text-center max-w-4xl mx-auto px-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+        transition={{ duration: 0.8 }}
       >
-        <motion.div
-          variants={itemVariants}
-          className="glass-strong rounded-3xl p-8 md:p-12 max-w-4xl mx-auto"
+        {/* Name */}
+        <motion.h1
+          className="text-5xl md:text-8xl font-light mb-8 text-foreground"
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 1, delay: 0.2 }}
         >
-          <motion.h1
-            variants={itemVariants}
-            className="text-4xl md:text-7xl font-bold mb-6 gradient-text"
-          >
-            Venkata Ganapathi
-            <br />
-            Subramanian V
-          </motion.h1>
+          Venkata Ganapathi
+          <br />
+          Subramanian V
+        </motion.h1>
 
-          <motion.div
-            variants={itemVariants}
-            className="text-xl md:text-3xl font-semibold mb-8 h-12 flex items-center justify-center"
+        {/* Animated Role */}
+        <motion.div
+          className="text-xl md:text-2xl text-muted-foreground mb-12 h-8 flex items-center justify-center"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.8, delay: 0.5 }}
+        >
+          <motion.span
+            key={currentRole}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.5 }}
+            className="typewriter"
           >
-            <span className="text-foreground">Hi, I'm a </span>
-            <motion.span
-              key={currentRole}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-              className="text-primary ml-2 typing"
-            >
-              {roles[currentRole]}
-            </motion.span>
-          </motion.div>
-
-          <motion.p
-            variants={itemVariants}
-            className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed"
-          >
-            Passionate software engineer with expertise in machine learning, full-stack development, 
-            and creating innovative solutions. I love building applications that make a difference.
-          </motion.p>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-8"
-          >
-            <Button
-              size="lg"
-              className="hover-glow neon-glow-cyan bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-3 text-lg"
-            >
-              <Download className="mr-2" size={20} />
-              Download Resume
-            </Button>
-            
-            <div className="flex gap-4">
-              <Button
-                variant="outline"
-                size="lg"
-                className="glass hover-glow border-primary/50 hover:border-primary text-primary"
-                asChild
-              >
-                <a
-                  href="https://github.com/venkatagnpathi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Github size={20} />
-                </a>
-              </Button>
-              
-              <Button
-                variant="outline"
-                size="lg"
-                className="glass hover-glow border-secondary/50 hover:border-secondary text-secondary"
-                asChild
-              >
-                <a
-                  href="https://linkedin.com/in/venkatagnpathi"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Linkedin size={20} />
-                </a>
-              </Button>
-              
-              <Button
-                variant="outline"
-                size="lg"
-                className="glass hover-glow border-accent/50 hover:border-accent text-accent"
-                asChild
-              >
-                <a href="mailto:venkatagnpathi@gmail.com">
-                  <Mail size={20} />
-                </a>
-              </Button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            className="flex justify-center"
-          >
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
-              transition={{ duration: 2, repeat: Infinity }}
-              className="text-primary text-3xl"
-            >
-              ↓
-            </motion.div>
-          </motion.div>
+            {roles[currentRole]}
+          </motion.span>
         </motion.div>
+
+        {/* Contact Links */}
+        <motion.div
+          className="flex justify-center gap-6 mb-8"
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+        >
+          <Button
+            variant="ghost"
+            size="lg"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            asChild
+          >
+            <a
+              href="https://github.com/venkata0803"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Github size={24} />
+            </a>
+          </Button>
+          
+          <Button
+            variant="ghost"
+            size="lg"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            asChild
+          >
+            <a
+              href="https://linkedin.com/in/venkata-ganapathi-subramanian"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Linkedin size={24} />
+            </a>
+          </Button>
+          
+          <Button
+            variant="ghost"
+            size="lg"
+            className="text-muted-foreground hover:text-foreground transition-colors"
+            asChild
+          >
+            <a href="mailto:venkataganapathiv@gmail.com">
+              <Mail size={24} />
+            </a>
+          </Button>
+        </motion.div>
+
+        {/* Download Resume */}
+        
       </motion.div>
     </section>
   );
