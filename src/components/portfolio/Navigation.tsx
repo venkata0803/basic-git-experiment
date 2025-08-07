@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Home, User, Code, Briefcase, GraduationCap, Mail } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Navigation = () => {
@@ -8,12 +8,12 @@ const Navigation = () => {
   const [activeSection, setActiveSection] = useState('home');
 
   const navItems = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'about', label: 'About', icon: User },
-    { id: 'projects', label: 'Projects', icon: Code },
-    { id: 'experience', label: 'Experience', icon: Briefcase },
-    { id: 'education', label: 'Education', icon: GraduationCap },
-    { id: 'contact', label: 'Contact', icon: Mail },
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'education', label: 'Education' },
+    { id: 'contact', label: 'Contact' },
   ];
 
   useEffect(() => {
@@ -31,7 +31,7 @@ const Navigation = () => {
         return null;
       }).filter(Boolean);
 
-      const scrollPosition = window.scrollY + 100; // offset for header
+      const scrollPosition = window.scrollY + 100;
 
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = sections[i];
@@ -61,46 +61,42 @@ const Navigation = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="fixed top-0 left-0 right-0 z-50 glass-strong border-b border-white/10"
+        className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-sm border-b border-border"
       >
         <div className="container mx-auto px-6">
           <div className="flex items-center justify-between h-16">
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="text-xl font-bold gradient-text cursor-pointer"
+              className="text-xl font-light text-foreground cursor-pointer"
               onClick={() => scrollToSection('home')}
             >
-              VGS.dev
+              VGS
             </motion.div>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center space-x-1">
-              {navItems.map((item) => {
-                const IconComponent = item.icon;
-                return (
-                  <Button
-                    key={item.id}
-                    variant="ghost"
-                    size="sm"
-                    onClick={() => scrollToSection(item.id)}
-                    className={`glass hover-glow transition-all duration-300 ${
-                      activeSection === item.id
-                        ? 'text-primary neon-glow-cyan'
-                        : 'text-muted-foreground hover:text-primary'
-                    }`}
-                  >
-                    <IconComponent size={16} className="mr-2" />
-                    {item.label}
-                  </Button>
-                );
-              })}
+            <div className="hidden md:flex items-center space-x-8">
+              {navItems.map((item) => (
+                <Button
+                  key={item.id}
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => scrollToSection(item.id)}
+                  className={`transition-colors ${
+                    activeSection === item.id
+                      ? 'text-foreground'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {item.label}
+                </Button>
+              ))}
             </div>
 
             {/* Mobile Menu Button */}
             <Button
               variant="ghost"
               size="sm"
-              className="md:hidden glass"
+              className="md:hidden"
               onClick={() => setIsOpen(!isOpen)}
             >
               {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -117,34 +113,30 @@ const Navigation = () => {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ duration: 0.3 }}
-            className="fixed top-16 right-0 bottom-0 w-80 max-w-full glass-strong border-l border-white/10 z-40 md:hidden"
+            className="fixed top-16 right-0 bottom-0 w-80 max-w-full bg-background border-l border-border z-40 md:hidden"
           >
             <div className="p-6">
               <div className="space-y-4">
-                {navItems.map((item, index) => {
-                  const IconComponent = item.icon;
-                  return (
-                    <motion.div
-                      key={item.id}
-                      initial={{ opacity: 0, x: 50 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
+                {navItems.map((item, index) => (
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, x: 50 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <Button
+                      variant="ghost"
+                      className={`w-full justify-start transition-colors ${
+                        activeSection === item.id
+                          ? 'text-foreground'
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                      onClick={() => scrollToSection(item.id)}
                     >
-                      <Button
-                        variant="ghost"
-                        className={`w-full justify-start glass hover-glow ${
-                          activeSection === item.id
-                            ? 'text-primary neon-glow-cyan'
-                            : 'text-muted-foreground hover:text-primary'
-                        }`}
-                        onClick={() => scrollToSection(item.id)}
-                      >
-                        <IconComponent size={20} className="mr-3" />
-                        {item.label}
-                      </Button>
-                    </motion.div>
-                  );
-                })}
+                      {item.label}
+                    </Button>
+                  </motion.div>
+                ))}
               </div>
             </div>
           </motion.div>
